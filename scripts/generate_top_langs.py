@@ -26,23 +26,20 @@ INCLUDE_ORG_REPOS = os.environ.get("INCLUDE_ORG_REPOS", "true").lower() in {
 }
 API = "https://api.github.com"
 
-LANG_COLORS = {
-    "HTML": "#e34c26",
-    "Python": "#3572A5",
-    "CSS": "#563d7e",
-    "Jupyter Notebook": "#DA5B0B",
-    "JavaScript": "#f1e05a",
-    "TypeScript": "#3178c6",
-    "Java": "#b07219",
-    "Mako": "#7e858d",
-    "PowerShell": "#012456",
-    "C#": "#178600",
-    "Go": "#00ADD8",
-    "PHP": "#4F5D95",
-    "Ruby": "#701516",
-    "Kotlin": "#A97BFF",
-    "Other": "#8b949e",
-}
+# Cores atribuídas pela posição no ranking (não pela linguagem), para que
+# as linguagens exibidas fiquem sempre com cores bem diferentes entre si.
+# Paleta pensada para o tema escuro "radical".
+RANK_COLORS = [
+    "#fe428e",  # rosa
+    "#f8d847",  # amarelo
+    "#3ddcff",  # ciano
+    "#a78bfa",  # violeta
+    "#4ade80",  # verde
+    "#fb923c",  # laranja
+    "#f472b6",  # rosa claro
+    "#60a5fa",  # azul
+]
+OTHER_COLOR = "#8b949e"
 
 THEME = {
     "bg": "#141321",
@@ -170,8 +167,10 @@ def ranked_languages(totals: Counter[str]) -> list[tuple[str, int, float]]:
     return rows
 
 
-def color_for(name: str) -> str:
-    return LANG_COLORS.get(name, "#58a6ff")
+def color_for(index: int, name: str) -> str:
+    if name == "Other":
+        return OTHER_COLOR
+    return RANK_COLORS[index % len(RANK_COLORS)]
 
 
 def escape(text: str) -> str:
@@ -192,10 +191,10 @@ def render_svg(rows: list[tuple[str, int, float]]) -> str:
 
     segments = []
     x = bar_x
-    for name, _bytes, pct in rows:
+    for i, (name, _bytes, pct) in enumerate(rows):
         w = max(bar_w * pct / 100.0, 0)
         segments.append(
-            f'<rect x="{x:.2f}" y="{bar_y}" width="{w:.2f}" height="{bar_h}" fill="{color_for(name)}"/>'
+            f'<rect x="{x:.2f}" y="{bar_y}" width="{w:.2f}" height="{bar_h}" fill="{color_for(i, name)}"/>'
         )
         x += w
 
@@ -208,7 +207,7 @@ def render_svg(rows: list[tuple[str, int, float]]) -> str:
         iy = list_y + row * row_h
         items.append(
             f"""
-      <circle cx="{ix + 6:.1f}" cy="{iy + 6:.1f}" r="5" fill="{color_for(name)}"/>
+      <circle cx="{ix + 6:.1f}" cy="{iy + 6:.1f}" r="5" fill="{color_for(i, name)}"/>
       <text x="{ix + 18:.1f}" y="{iy + 10:.1f}" class="lang">{escape(name)} {pct:.1f}%</text>"""
         )
 
