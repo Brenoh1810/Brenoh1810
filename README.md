@@ -63,7 +63,7 @@ Estudante de Ciência da Computação na UNA e Auxiliar de Desenvolvimento Full 
 - **API de Monitoramento Cambial:** API REST com FastAPI, SQLAlchemy e SQLite, consumindo a AwesomeAPI para coletar e guardar histórico de cotações.
 - **invest-script:** CLI modular em Python que consome dados da Binance e calcula indicadores técnicos (RSI e EMA).
 - **AnimaLink (acadêmico):** protótipo de plataforma de bem-estar pet com integrações ViaCEP e Dog API.
-- **Game dev (hobby):** Action RPG no Roblox Studio (Luau + Blender) e um roguelike 2.5D para navegador, em [@gamedevbreno](https://github.com/gamedevbreno).
+- **Game dev (hobby):** um roguelike 2.5D para navegador, em [@gamedevbreno](https://github.com/gamedevbreno).
 
 ### 📊 Estatísticas do GitHub
 
